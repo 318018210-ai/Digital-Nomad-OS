@@ -1,12 +1,28 @@
+import sys
+import os
+
+sys.path.append(
+    os.path.dirname(
+        os.path.dirname(__file__)
+    )
+)
+
 from runtime.router import Router
 
 
 def main():
+
+    print("MAIN START")
+
     router = Router()
 
-    result = router.dispatch(
-        "Build Digital Nomad AI system"
-    )
+    result = router.dispatch({
+        "agent": "core",
+        "task": "Build Digital Nomad AI system",
+        "context": {
+            "source": "cli"
+        }
+    })
 
     print(result)
 
