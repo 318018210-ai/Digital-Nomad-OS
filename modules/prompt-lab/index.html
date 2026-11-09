@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Lab · Digital Nomad OS</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2e;--line:#27344d;--muted:#91a0b8;--text:#edf3ff;--accent:#8b9cff;--good:#66d9ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#202b50 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:32px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}.tag{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:8px 0}p.sub{color:var(--muted);margin:0 0 26px}.layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(360px,1.15fr);gap:18px}
+.card{background:linear-gradient(160deg,rgba(25,36,59,.96),rgba(16,24,42,.96));border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.card h2{font-size:16px;margin:0 0 16px}.field{margin:13px 0}.field label{display:block;color:#c4d0e4;font-size:13px;margin-bottom:6px}input,textarea,select{width:100%;background:#0c1425;border:1px solid #2b3a56;border-radius:10px;padding:11px 12px;color:var(--text);font:inherit;outline:none}textarea{min-height:112px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.row{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#1a2740;color:var(--text);border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#6879e8,#8b67cf);border:0;color:white}.btn:hover{filter:brightness(1.13)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.output{background:#0b1425;border:1px solid #2b3a56;border-radius:12px;padding:15px;white-space:pre-wrap;min-height:310px;max-height:560px;overflow:auto;color:#e1eaff;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.muted{color:var(--muted);font-size:12px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}.history{margin-top:18px}.history-item{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.history-item button{background:none;border:0;color:var(--accent);cursor:pointer}.notice{margin-top:14px;padding:11px 13px;border:1px solid #315b50;background:#102b2a;border-radius:10px;color:#b5f2d9;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding:22px 14px}.top{align-items:flex-start}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">DIGITAL NOMAD OS / WORKBENCH</div><div style="font-size:13px;color:var(--muted)">PERSONAL AI TOOLKIT</div></div><span class="tag">PROMPT LAB · V1</span></header>
+<h1>把模糊需求，变成可执行提示词。</h1><p class="sub">先整理目标、背景、约束和交付格式，再复制给 ChatGPT、Claude 或其他模型执行。</p>
+<div class="layout">
+<section class="card">
+<h2>01 / 描述你的任务</h2>
+<div class="field"><label for="goal">核心目标 *</label><textarea id="goal" placeholder="例如：研究美国市场的宠物智能用品，找出值得测试的产品机会。"></textarea></div>
+<div class="field"><label for="role">希望 AI 扮演的角色</label><input id="role" placeholder="例如：美国市场研究员、跨境电商选品顾问"></div>
+<div class="field"><label for="context">背景信息</label><textarea id="context" placeholder="补充市场、用户、已有资料、你的经验或项目背景……"></textarea></div>
+<div class="field"><label for="constraints">约束条件</label><textarea id="constraints" placeholder="例如：优先免费数据；标注来源；不要编造销量；预算不超过……"></textarea></div>
+<div class="field"><label for="format">期望交付格式</label><select id="format"><option>分步骤行动计划 + 表格</option><option>结构化研究报告</option><option>要点清单</option><option>对比分析表</option><option>JSON 数据</option><option>代码及运行说明</option></select></div>
+<div class="field"><label for="model">目标模型</label><select id="model"><option>通用模型（ChatGPT / Claude / Gemini）</option><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>本地开源模型</option></select></div>
+<div class="row"><button class="btn primary" id="build">生成结构化提示词</button><button class="btn" id="clear">清空</button></div>
+<div class="notice">V1 在本地浏览器完成结构化，不调用外部 API、不上传你的输入。它不会声称已经由模型验证或自动提升准确率。</div>
+</section>
+<section class="card">
+<h2>02 / 优化结果</h2><div class="toolbar"><span class="muted" id="status">填写左侧任务后生成</span><div class="row"><button class="btn" id="copy" disabled>复制</button><button class="btn" id="save" disabled>保存到本机</button></div></div>
+<div class="output" id="output" aria-live="polite">你的结构化提示词会显示在这里。</div>
+<div class="history"><h2>03 / 本机历史记录</h2><div class="muted">只保存在当前浏览器，不会自动同步到其他设备。</div><div id="history"></div></div>
+</section></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let current='';
+function build(){
+ const goal=$('goal').value.trim();if(!goal){$('goal').focus();$('status').textContent='请先填写核心目标';return}
+ const role=$('role').value.trim()||'与你的任务最匹配的专业顾问';
+ const context=$('context').value.trim()||'用户尚未提供额外背景；如缺少关键信息，先明确说明假设。';
+ const constraints=$('constraints').value.trim()||'区分事实、推断与建议；不确定的信息明确标注，不得编造数据、来源或引用。';
+ current=`# 角色\n你是${role}。\n\n# 任务目标\n${goal}\n\n# 背景与上下文\n${context}\n\n# 执行要求\n1. 先理解目标，识别完成任务所需的关键步骤。\n2. 如果缺少会显著影响结果的信息，先提出最重要的澄清问题；否则说明合理假设并继续。\n3. 将复杂任务拆解为可验证的小步骤，优先给出可执行结果。\n4. 对关键结论提供依据；区分已知事实、推断和建议。\n\n# 约束条件\n${constraints}\n\n# 输出格式\n${$('format').value}\n\n# 质量检查\n提交前检查：是否完整回应目标、是否遵守约束、是否存在未经证实的断言、下一步是否明确。\n\n# 模型适配\n目标模型：${$('model').value}。如果模型能力或工具权限不足，请明确说明，不要假装已执行外部操作。`;
+ $('output').textContent=current;$('status').textContent='已生成结构化草稿 · 待模型执行验证';$('copy').disabled=false;$('save').disabled=false;
+}
+function getHistory(){try{return JSON.parse(localStorage.getItem('dn_prompt_lab_history')||'[]')}catch{return []}}
+function renderHistory(){const h=getHistory();$('history').innerHTML='';if(!h.length){$('history').innerHTML='<div class="muted" style="padding:12px 0">还没有保存记录。</div>';return}h.slice(0,8).forEach((x,i)=>{const d=document.createElement('div');d.className='history-item';const s=document.createElement('span');s.textContent=x.title;const b=document.createElement('button');b.textContent='载入';b.onclick=()=>{current=x.prompt;$('output').textContent=x.prompt;$('status').textContent='已载入历史记录';$('copy').disabled=false;$('save').disabled=false};d.append(s,b);$('history').append(d)})}
+$('build').onclick=build;
+$('copy').onclick=async()=>{if(!current)return;try{await navigator.clipboard.writeText(current);$('status').textContent='已复制到剪贴板'}catch{$('status').textContent='复制失败，请手动选择文本'}};
+$('save').onclick=()=>{if(!current)return;const h=getHistory();h.unshift({title:$('goal').value.trim().slice(0,48),prompt:current,at:new Date().toISOString()});localStorage.setItem('dn_prompt_lab_history',JSON.stringify(h.slice(0,30)));renderHistory();$('status').textContent='已保存到当前浏览器'};
+$('clear').onclick=()=>{['goal','role','context','constraints'].forEach(id=>$(id).value='');$('output').textContent='你的结构化提示词会显示在这里。';current='';$('status').textContent='已清空';$('copy').disabled=true;$('save').disabled=true};
+renderHistory();
+</script></body></html>
