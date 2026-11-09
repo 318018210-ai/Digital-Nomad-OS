@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Prompt Lab · Module Overview</title>
+<style>
+:root{color-scheme:dark;--bg:#090e19;--panel:#121b2b;--line:#26354c;--text:#edf3ff;--muted:#91a1b8;--accent:#93a4ff;--green:#69d8b0;--amber:#e9bd72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#202c4c 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:34px 22px 70px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:18px}.tag{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:24px 0 10px}.lead{color:var(--muted);max-width:720px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.panel{background:linear-gradient(145deg,#172238,#101827);border:1px solid var(--line);border-radius:16px;padding:19px}.panel h2{font-size:15px;margin:0 0 12px}.metric{font-size:30px;font-weight:750;letter-spacing:-.04em}.muted{color:var(--muted);font-size:12px}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #34594f;color:var(--green);background:#102820;padding:5px 10px;border-radius:999px;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.wide{margin-top:15px}.progress{height:8px;background:#26344a;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;width:35%;height:100%;background:linear-gradient(90deg,#7589ef,#69d8b0);border-radius:99px}.task{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}.check{color:var(--green);font-weight:800}.todo{color:var(--amber)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.button{display:inline-block;padding:11px 15px;border-radius:10px;background:#7485ed;color:white;font-weight:700}.button.secondary{background:#1b2940;border:1px solid var(--line);color:var(--text)}.foot{margin-top:24px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}main{padding:24px 15px 50px}}
+</style></head>
+<body><main>
+<div class="top"><div><div class="eyebrow">DIGITAL NOMAD OS / MODULE CENTER</div><div class="muted">PERSONAL AI WORKBENCH</div></div><span class="tag">MODULE · PROMPT LAB</span></div>
+<h1>AI Prompt Lab</h1>
+<p class="lead">把模糊需求整理成结构化、可复用、可持续迭代的提示词。这里是模块概览与构建进度入口；实际提示词工作区独立运行。</p>
+<div class="grid">
+<section class="panel"><div class="muted">CURRENT VERSION</div><div class="metric">V1</div><div class="muted">结构化提示词工作台</div></section>
+<section class="panel"><div class="muted">BUILD STATUS</div><div style="margin:9px 0"><span class="status"><i class="dot"></i> 原型已提交</span></div><div class="muted">已进入开发分支，尚待本地浏览器验收</div></section>
+<section class="panel"><div class="muted">NEXT MILESTONE</div><div class="metric">V1.1</div><div class="muted">分类、标签、搜索、JSON 导入导出</div></section>
+</div>
+<section class="panel wide"><h2>构建进度</h2><div class="muted">阶段性进度展示，不代表已经完成本地运行验收。</div><div class="progress"><span></span></div><div class="task"><span class="check">✓</span><div><b>V1 页面原型</b><div class="muted">独立前端页面、响应式布局、无外部依赖</div></div></div><div class="task"><span class="check">✓</span><div><b>提示词结构化生成</b><div class="muted">目标、角色、背景、约束、交付格式、模型适配</div></div></div><div class="task"><span class="check">✓</span><div><b>复制与浏览器本地保存</b><div class="muted">使用 localStorage；不需要 API Key</div></div></div><div class="task"><span class="todo">◷</span><div><b>本地运行与交互验收</b><div class="muted">待从开发分支拉取到 Windows 工作区并测试</div></div></div><div class="task"><span class="todo">◷</span><div><b>V1.1 提示词管理</b><div class="muted">分类、标签、搜索、导入/导出 JSON</div></div></div><div class="task"><span class="todo">◷</span><div><b>V2 模型执行与评估闭环</b><div class="muted">可配置模型 API；密钥不进入 Git</div></div></div></section>
+<section class="panel wide"><h2>模块边界</h2><div class="grid"><div><b>Optimizer</b><div class="muted">当前：规则化结构整理；后续研究自动优化</div></div><div><b>Prompt Library</b><div class="muted">当前：浏览器本地历史；后续分类与版本管理</div></div><div><b>Evaluator</b><div class="muted">后续：执行结果评估、反馈迭代</div></div></div></section>
+<div class="actions"><a class="button" href="./index.html">打开 Prompt Lab 工作区 ↗</a><a class="button secondary" href="https://github.com/318018210-ai/Digital-Nomad-OS/tree/feature/prompt-lab-v1/modules/prompt-lab">查看 GitHub 模块代码 ↗</a><a class="button secondary" href="./README.md">查看模块说明</a></div>
+<div class="foot">当前开发分支：feature/prompt-lab-v1 · 状态最后核对：2026-11-09 · 当前页面为进度说明，不是自动化 CI 状态。</div>
+</main></body></html>
