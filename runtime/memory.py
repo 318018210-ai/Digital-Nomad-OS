@@ -21,7 +21,7 @@ class Memory:
             rendered = json.dumps(content, ensure_ascii=False, indent=2, default=str)
         else:
             rendered = str(content)
-        with self.path.open("a", encoding="utf-8", newline="\n") as stream:
+        with self.path.open("a", encoding="utf-8") as stream:
             stream.write(f"\n## {timestamp}\n\n{rendered}\n")
 
     def recall(self) -> str:
